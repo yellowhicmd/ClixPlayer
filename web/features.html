@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Features — Clix Player</title>
+  <meta name="description" content="Explore Clix Player’s features: local music library, songs and search, albums and artists, playlists, folders, favourites, Now Playing, queue management, playback speed, equalizer, themes, artwork, statistics, backup and Cast playback.">
+  <meta name="theme-color" content="#F9FBFE">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Clix Player">
+  <meta property="og:title" content="Features — Clix Player">
+  <meta property="og:description" content="Every part of Clix Player, from library browsing to queue control, themes and audio customisation.">
+  <meta property="og:image" content="assets/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Features — Clix Player">
+  <meta name="twitter:description" content="Every part of Clix Player, from library browsing to queue control.">
+  <meta name="twitter:image" content="assets/og.svg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,300..900,0..100&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      document.documentElement.dataset.theme = "light";
+      try {
+        var accent = localStorage.getItem("clix-accent") || "blue";
+        document.documentElement.dataset.accent = accent;
+      } catch (e) {
+        document.documentElement.dataset.accent = "blue";
+      }
+    })();
+  </script>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="appbar" id="appbar">
+    <a class="brand" href="index.html" aria-label="Clix Player home">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="13" fill="currentColor"/>
+        <path d="M11 24v-8M17 28V12M23 25v-10" fill="none" stroke="var(--on-primary)" stroke-width="3.1" stroke-linecap="round"/>
+        <path d="M27.5 17.2v5.6l4.5-2.8-4.5-2.8Z" fill="var(--on-primary)"/>
+      </svg>
+      <span class="brand__name">Clix <em>Player</em></span>
+    </a>
+    <nav class="appbar__nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="features.html" class="is-active" aria-current="page">Features</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="appbar__actions">
+<button class="btn btn--filled btn--sm appbar__download" type="button" data-download><span data-icon="download"></span>Download</button>
+      <button class="icon-btn appbar__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span data-icon="menu"></span></button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="index.html">Home <span data-icon="chevron"></span></a>
+    <a href="features.html" class="is-active">Features <span data-icon="chevron"></span></a>
+    <a href="screenshots.html">Screenshots <span data-icon="chevron"></span></a>
+    <a href="about.html">About <span data-icon="chevron"></span></a>
+    <div class="mobile-nav__meta">
+      <button class="btn btn--filled" type="button" data-download><span data-icon="download"></span>Download</button>
+      <a class="btn btn--outlined" href="https://github.com/yellowhicmd/ClixPlayer" target="_blank" rel="noopener"><span data-icon="github"></span>GitHub</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero__grid">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Features</span></nav>
+        <p class="eyebrow">Features</p>
+        <h1>Every detail, considered.</h1>
+        <p class="page-hero__lede">Clix Player is a complete local music experience. Here is what that means in practice — from the library you browse to the sound you shape.</p>
+        <div class="page-hero__meta">
+          <span><span data-icon="library"></span>Local library</span>
+          <span><span data-icon="play"></span>Focused playback</span>
+          <span><span data-icon="palette"></span>Personalisation</span>
+          <span><span data-icon="eq"></span>Audio control</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="index-grid">
+          <a class="index-card" href="#library"><span class="index-card__num">01</span><span><strong>Music library</strong><small>Songs, albums, artists, playlists, folders, favourites, genres</small></span></a>
+          <a class="index-card" href="#songs-search"><span class="index-card__num">02</span><span><strong>Songs &amp; search</strong><small>Find and play any track</small></span></a>
+          <a class="index-card" href="#albums-artists"><span class="index-card__num">03</span><span><strong>Albums &amp; artists</strong><small>Browse by release or performer</small></span></a>
+          <a class="index-card" href="#playlists"><span class="index-card__num">04</span><span><strong>Playlists</strong><small>Collections that feel personal</small></span></a>
+          <a class="index-card" href="#folders"><span class="index-card__num">05</span><span><strong>Folder browsing</strong><small>Follow your file structure</small></span></a>
+          <a class="index-card" href="#favourites-genres"><span class="index-card__num">06</span><span><strong>Favourites &amp; genres</strong><small>Keep the good stuff close</small></span></a>
+          <a class="index-card" href="#now-playing"><span class="index-card__num">07</span><span><strong>Now Playing</strong><small>A player worth looking at</small></span></a>
+          <a class="index-card" href="#queue"><span class="index-card__num">08</span><span><strong>Queue management</strong><small>Next Up, reorder, undo</small></span></a>
+          <a class="index-card" href="#speed"><span class="index-card__num">09</span><span><strong>Playback speed</strong><small>Adjust the pace</small></span></a>
+          <a class="index-card" href="#equalizer"><span class="index-card__num">10</span><span><strong>Audio equalizer</strong><small>Presets and bands</small></span></a>
+          <a class="index-card" href="#themes"><span class="index-card__num">11</span><span><strong>Themes &amp; personalisation</strong><small>Light, dark, Material You</small></span></a>
+          <a class="index-card" href="#artwork"><span class="index-card__num">12</span><span><strong>Custom artwork</strong><small>Covers that feel like yours</small></span></a>
+          <a class="index-card" href="#statistics"><span class="index-card__num">13</span><span><strong>Listening statistics</strong><small>See your habits take shape</small></span></a>
+          <a class="index-card" href="#backup"><span class="index-card__num">14</span><span><strong>Backup &amp; restore</strong><small>Keep your setup safe</small></span></a>
+          <a class="index-card" href="#casting"><span class="index-card__num">15</span><span><strong>Cast playback</strong><small>Listen on compatible Cast devices</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="library">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">01 · Library</span>
+          <h2>Your whole collection, one place.</h2>
+          <p class="lede">Clix Player is built around a complete local music library. The categories are not buried in menus — they are the way you move through the app.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Songs, albums, artists, playlists, folders, favourites and genres</span></li>
+            <li><span data-icon="check"></span><span>A dedicated search destination</span></li>
+            <li><span data-icon="check"></span><span>Artwork and metadata from your files where available</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of the Clix Player library screen">
+          <div class="phone"><div class="app-screen" data-screen="library"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="songs-search">
+      <div class="wrap detail__grid detail--reverse">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">02 · Songs and search</span>
+          <h2>Find it without digging.</h2>
+          <p class="lede">The song list keeps artwork, title and artist readable. When your library grows, search and sorting are right there.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Clean song rows with track information</span></li>
+            <li><span data-icon="check"></span><span>Search across the local library</span></li>
+            <li><span data-icon="check"></span><span>Sort controls for larger collections</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of the Clix Player song list">
+          <div class="phone"><div class="app-screen" data-screen="songs"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="albums-artists">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">03 · Albums and artists</span>
+          <h2>Browse the way you remember music.</h2>
+          <p class="lede">Some people think in album covers. Others think in artist names. Clix Player supports both, with visual grids and clear lists.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Album grid with cover artwork</span></li>
+            <li><span data-icon="check"></span><span>Artist view with artwork or initials</span></li>
+            <li><span data-icon="check"></span><span>Fast navigation into tracks</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of the Clix Player album grid">
+          <div class="phone"><div class="app-screen" data-screen="albums"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="playlists">
+      <div class="wrap detail__grid detail--reverse">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">04 · Playlists</span>
+          <h2>Collections that feel like yours.</h2>
+          <p class="lede">Create playlists for a mood, a route or a moment. Give them a look that belongs in your library.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Create and manage playlists</span></li>
+            <li><span data-icon="check"></span><span>Personalised playlist artwork</span></li>
+            <li><span data-icon="check"></span><span>Easy access from the library</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player playlists">
+          <div class="phone"><div class="app-screen" data-screen="playlists"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="folders">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">05 · Folder browsing</span>
+          <h2>Follow your file structure.</h2>
+          <p class="lede">If you organise music in folders, Clix Player respects that. Browse the way your files are actually stored.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Folder-based navigation</span></li>
+            <li><span data-icon="check"></span><span>Useful for large, carefully organised libraries</span></li>
+            <li><span data-icon="check"></span><span>Works alongside metadata-based browsing</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player folder browsing">
+          <div class="phone"><div class="app-screen" data-screen="library"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="favourites-genres">
+      <div class="wrap detail__grid detail--reverse">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">06 · Favourites and genres</span>
+          <h2>Keep the good stuff close.</h2>
+          <p class="lede">Mark the tracks you love and browse by genre when you want a different way in.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Favourites view</span></li>
+            <li><span data-icon="check"></span><span>Genre browsing</span></li>
+            <li><span data-icon="check"></span><span>Works with your existing metadata</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player favourites">
+          <div class="phone"><div class="app-screen" data-screen="favourites"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="now-playing">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">07 · Now Playing</span>
+          <h2>A player worth looking at.</h2>
+          <p class="lede">The Now Playing screen makes the music the centrepiece: artwork, title, artist, progress and controls, arranged with care.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Album artwork and track information</span></li>
+            <li><span data-icon="check"></span><span>Play, pause, previous and next</span></li>
+            <li><span data-icon="check"></span><span>Progress control and playback speed</span></li>
+            <li><span data-icon="check"></span><span>Queue access, shuffle and repeat</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of the Clix Player Now Playing screen">
+          <div class="phone phone--dark"><div class="app-screen" data-screen="nowplaying"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="queue">
+      <div class="wrap detail__grid detail--reverse">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">08 · Queue management</span>
+          <h2>You decide what comes next.</h2>
+          <p class="lede">Next Up shows the queue as a real, editable list. Reorder upcoming tracks, remove one, or undo the removal.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>View upcoming tracks</span></li>
+            <li><span data-icon="check"></span><span>Reorder upcoming songs</span></li>
+            <li><span data-icon="check"></span><span>Remove tracks and undo</span></li>
+            <li><span data-icon="check"></span><span>Queue history</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of the Clix Player Next Up queue">
+          <div class="phone"><div class="app-screen" data-screen="queue"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="speed">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">09 · Playback speed</span>
+          <h2>Adjust the pace.</h2>
+          <p class="lede">Change playback speed from the player when you want a different pace for a podcast, a long mix or a familiar track.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Playback speed controls</span></li>
+            <li><span data-icon="check"></span><span>Accessible from the playback experience</span></li>
+            <li><span data-icon="check"></span><span>Useful for long-form audio</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player playback controls">
+          <div class="phone"><div class="app-screen" data-screen="nowplaying"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="equalizer">
+      <div class="wrap detail__grid detail--reverse">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">10 · Audio equalizer</span>
+          <h2>Shape the sound.</h2>
+          <p class="lede">Presets give you a quick starting point. Adjustable bands let you go further. Extra effects appear when your device supports them.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Flat, Pop and custom presets</span></li>
+            <li><span data-icon="check"></span><span>Adjustable equalizer bands</span></li>
+            <li><span data-icon="check"></span><span>Bass Boost, Virtualizer and Loudness Enhancer where supported</span></li>
+            <li><span data-icon="check"></span><span>Device capability awareness</span></li>
+          </ul>
+          <p class="small">Clix Player does not promise every audio effect on every device.</p>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of the Clix Player equalizer">
+          <div class="phone"><div class="app-screen" data-screen="equalizer"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="themes">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">11 · Themes and personalisation</span>
+          <h2>An app that changes with you.</h2>
+          <p class="lede">Light and dark themes, Material You system colours, manual customisation and a choice of app icons.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Light and dark themes</span></li>
+            <li><span data-icon="check"></span><span>Material You wallpaper-based colour</span></li>
+            <li><span data-icon="check"></span><span>Manual theme customisation</span></li>
+            <li><span data-icon="check"></span><span>Custom application icon selection</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player theme customisation">
+          <div class="phone phone--dark"><div class="app-screen" data-screen="home"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="artwork">
+      <div class="wrap detail__grid detail--reverse">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">12 · Custom artwork</span>
+          <h2>Covers that feel like yours.</h2>
+          <p class="lede">Use custom cover artwork for supported music entries and give playlists and artist pages a more personal presentation.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Custom cover artwork for supported entries</span></li>
+            <li><span data-icon="check"></span><span>Personalised playlist presentation</span></li>
+            <li><span data-icon="check"></span><span>Artist presentation that fits your library</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player album artwork">
+          <div class="phone"><div class="app-screen" data-screen="albums"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="statistics">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">13 · Listening statistics</span>
+          <h2>See your listening take shape.</h2>
+          <p class="lede">Listening statistics and recently played music give you a gentle view of what you have been enjoying.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Listening statistics</span></li>
+            <li><span data-icon="check"></span><span>Recently played history</span></li>
+            <li><span data-icon="check"></span><span>Useful shortcuts back into familiar music</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player home with recently played">
+          <div class="phone"><div class="app-screen" data-screen="home"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="backup">
+      <div class="wrap detail__grid detail--reverse">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">14 · Backup and restore</span>
+          <h2>Keep your setup safe.</h2>
+          <p class="lede">Backup and restore helps carry your settings and library configuration to a new device without starting from scratch.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Backup and restore functionality</span></li>
+            <li><span data-icon="check"></span><span>Settings and application information</span></li>
+            <li><span data-icon="check"></span><span>Useful when moving to a new phone</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player settings and backup">
+          <div class="phone"><div class="app-screen" data-screen="settings"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail" id="casting">
+      <div class="wrap detail__grid">
+        <div class="detail__copy reveal">
+          <span class="detail__tag">15 · Cast playback</span>
+          <h2>Take your music to the bigger screen.</h2>
+          <p class="lede">Use the Cast control in the player to choose a compatible Cast device available on your local network.</p>
+          <ul class="feature-list">
+            <li><span data-icon="check"></span><span>Choose a Cast device from the Android media route picker</span></li>
+            <li><span data-icon="check"></span><span>Stream the selected track to the receiver over your local network</span></li>
+            <li><span data-icon="check"></span><span>Grant nearby-device or location permission when Android requires it for discovery</span></li>
+          </ul>
+        </div>
+        <div class="detail__visual reveal" role="img" aria-label="Preview of Clix Player Cast playback">
+          <div class="phone"><div class="app-screen" data-screen="nowplaying"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <p class="eyebrow">Clix Player for Android</p>
+          <h2>See it for yourself.</h2>
+          <p>Explore the interface, then check the project on GitHub for the latest release information.</p>
+          <div class="cta-band__actions">
+            <a class="btn btn--light btn--lg" href="screenshots.html"><span data-icon="phone"></span>Open the app tour</a>
+            <button class="btn btn--ghost-light btn--lg" type="button" data-download><span data-icon="download"></span>Get Clix Player</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="Clix Player home">
+            <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect width="40" height="40" rx="13" fill="currentColor"/>
+              <path d="M11 24v-8M17 28V12M23 25v-10" fill="none" stroke="var(--on-primary)" stroke-width="3.1" stroke-linecap="round"/>
+              <path d="M27.5 17.2v5.6l4.5-2.8-4.5-2.8Z" fill="var(--on-primary)"/>
+            </svg>
+            <span class="brand__name">Clix <em>Player</em></span>
+          </a>
+          <p>A local music player for Android. Your library, your queue, your appearance.</p>
+        </div>
+        <div><h3>Explore</h3><div class="footer__links"><a href="index.html">Home</a><a href="features.html">Features</a><a href="screenshots.html">Screenshots</a><a href="about.html">About</a></div></div>
+        <div><h3>Project</h3><div class="footer__links"><a href="https://github.com/yellowhicmd/ClixPlayer" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/yellowhicmd/ClixPlayer/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/yellowhicmd/ClixPlayer/issues" target="_blank" rel="noopener">Issues / support</a></div></div>
+        <div><h3>More</h3><div class="footer__links"><a href="about.html#privacy">Privacy note</a><a href="privacy-policy">Privacy Policy</a></div></div>
+      </div>
+      <div class="footer__bottom"><span>© <span data-year>2026</span> Clix Player</span><span>Android music player · local playback</span></div>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="download-dialog" aria-labelledby="download-title">
+    <div class="dialog__panel">
+      <button class="icon-btn dialog__close" type="button" data-close-dialog aria-label="Close download dialog"><span data-icon="close"></span></button>
+      <span class="dialog__icon" data-icon="download"></span>
+      <h2 id="download-title">Clix Player for Android</h2>
+      <p>Clix Player is distributed through the project’s GitHub releases. A verified direct APK link is not published on this website yet.</p>
+      <p class="dialog__note">Use the releases page to check for available builds. No placeholder APK URL is presented as an official download.</p>
+      <div class="dialog__actions">
+        <a class="btn btn--filled" href="https://github.com/yellowhicmd/ClixPlayer/releases" target="_blank" rel="noopener"><span data-icon="github"></span>Open GitHub releases</a>
+        <button class="btn btn--ghost" type="button" data-close-dialog>Back to the site</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

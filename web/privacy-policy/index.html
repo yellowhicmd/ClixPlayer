@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Privacy Policy — Clix Player</title>
+<meta content="Privacy Policy for Clix Player for Android and the Clix Player website." name="description"/>
+<meta content="#F9FBFE" name="theme-color"/>
+<meta content="light" name="color-scheme"/>
+<link href="https://clixplayer.com/privacy-policy" rel="canonical"/>
+<link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,ROND@6..144,300..900,0..100&amp;display=swap" rel="stylesheet"/>
+<link href="/css/styles.css" rel="stylesheet"/>
+<script>
+    (function () {
+      document.documentElement.classList.add("js");
+      document.documentElement.dataset.theme = "light";
+      try {
+        var accent = localStorage.getItem("clix-accent") || "blue";
+        document.documentElement.dataset.accent = accent;
+      } catch (e) {
+        document.documentElement.dataset.accent = "blue";
+      }
+    })();
+  </script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="appbar" id="appbar">
+<a aria-label="Clix Player home" class="brand" href="/">
+<img alt="" aria-hidden="true" class="brand__mark" decoding="async" height="192" src="/assets/clix-app-icon.png" width="192"/>
+<span class="brand__name">Clix <em>Player</em></span>
+</a>
+<nav aria-label="Primary" class="appbar__nav">
+<a href="/">Home</a><a href="/features/">Features</a><a href="/screenshots/">Screenshots</a><a href="/about/">About</a>
+</nav>
+<div class="appbar__actions">
+<button aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu" class="icon-btn appbar__menu" id="menu-toggle" type="button"><span data-icon="menu"></span></button>
+</div>
+</header>
+<nav aria-label="Mobile" class="mobile-nav" hidden="" id="mobile-nav">
+<a href="/">Home <span data-icon="chevron"></span></a>
+<a href="/features/">Features <span data-icon="chevron"></span></a>
+<a href="/screenshots/">Screenshots <span data-icon="chevron"></span></a>
+<a href="/about/">About <span data-icon="chevron"></span></a>
+</nav>
+<main id="main">
+<section class="page-hero">
+<div class="wrap page-hero__grid">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a><span>/</span><span>Privacy Policy</span></nav>
+<p class="eyebrow">Privacy &amp; transparency</p>
+<h1>Privacy Policy</h1>
+<p class="page-hero__lede">This policy applies to both the Clix Player Android application and the Clix Player website.</p>
+<p class="small">Effective date: 16 December 2026 · Last updated: 16 December 2026</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap prose">
+<h2>1. Who this policy covers</h2>
+<p>“Clix Player”, “we”, “us” and “our” refer to the Clix Player project and its independent developer. This policy covers the Clix Player Android app and the website at <a href="https://clixplayer.com">clixplayer.com</a>. It explains the information handled by the software and the third-party services it connects to.</p>
+<h2>2. The Android app</h2>
+<p>Clix Player is designed primarily to play music stored on your Android device. The app does not require you to create a Clix Player account or provide your name, email address or profile details to use its local music-player features.</p>
+<h3>Music library and permissions</h3>
+<p>When you grant media access, the app reads audio files and related information available through Android’s media library so it can display and play your songs. This can include song titles, artists, albums, duration, file locations or content references, and artwork made available by Android or your files. The app also stores app preferences and library-related state on your device, such as favourites, playlists, custom metadata or artwork references, playback settings and listening statistics.</p>
+<p>The app requests Android permissions needed for its functions. These include audio-library access, network access for Cast and update checks, and Wi-Fi/network discovery permissions for finding Cast devices. On Android 11 and earlier, Android’s Wi-Fi discovery requirements may involve the location permission. The app uses that permission for the Cast discovery flow; this project does not describe that as a feature for collecting or storing your location.</p>
+<h3>Playback and casting</h3>
+<p>Local playback is handled on your device. If you choose to cast, Clix Player makes the selected media available to the chosen Cast receiver over your local Wi-Fi/LAN connection using a temporary, access-token-protected local address. The receiver needs access to that media stream to play it. The app clears its temporary media registrations when the Cast session ends or the service is shut down. Casting may also involve Google Cast / Google Play services, which are governed by Google’s own terms and privacy information.</p>
+<h3>Updates</h3>
+<p>If you manually check for updates in the app, it connects to the GitHub Releases API to retrieve release information and, when available, an APK download link. If you choose to download an update, the file is downloaded from the release host. GitHub receives the network request and may process information such as your IP address and request metadata under GitHub’s privacy policy. The app does not need to contact the update endpoint merely to play local music.</p>
+<h3>Backups and Android system backup</h3>
+<p>If you create a <code>.clix</code> backup, the app writes the backup to the destination you select through Android’s file picker. The backup can contain app preferences, playlists, metadata and custom artwork; you can choose whether to include copies of your audio files. A backup remains under your control at the storage location you selected. If you share it or place it in a cloud-storage provider, that provider’s terms and privacy policy apply. Avoid sharing a backup if it contains music or other material you do not want to disclose.</p>
+<p>The Android app manifest permits Android’s built-in app backup feature. Whether Android backs up or transfers eligible app data depends on your device, Android version, account and system backup settings. This is separate from creating a <code>.clix</code> file yourself.</p>
+<h2>3. The website</h2>
+<p>The website is a static product-information site. In the supplied website source, its theme preference (light, dark or system) is stored in your browser’s <code>localStorage</code> so the site can remember your appearance choice. This preference stays in that browser unless you clear the site’s stored data.</p>
+<p>The site loads its typeface from Google Fonts. When your browser requests that font, Google may receive your IP address and standard request/device information. The site also contains links to GitHub for the source repository, releases and support. Opening those links takes you to GitHub, which handles your visit under its own privacy policy.</p>
+<p>The website source reviewed for this policy does not include an advertising network, analytics SDK or analytics tracking script. The site’s own theme preference uses local storage rather than an account profile. Your hosting provider and the infrastructure used to deliver the site may independently process routine server and security logs; those practices are governed by the provider’s policies and configuration.</p>
+<h2>4. Sharing and disclosure</h2>
+<p>Clix Player does not sell your personal information. The app’s local music-library data and preferences are intended to remain on your device, except where you choose a network feature such as Cast or manually check for an update. Third-party services receive information needed to provide the service you choose, as described above. We may also disclose information if required by applicable law or to protect the rights, safety and security of users or the project.</p>
+<h2>5. Retention and your choices</h2>
+<p>App preferences, listening information and customisations are stored locally by the app. You can manage or remove app data using Android’s app settings; uninstalling the app may remove locally stored app data, subject to Android backup and restore behaviour. You can delete a backup file using the file manager or storage provider where you saved it. You can clear the website’s local storage and other site data through your browser settings. Information held by Google, GitHub, your hosting provider or another third party is subject to that provider’s retention controls and policies.</p>
+<h2>6. Children’s privacy</h2>
+<p>Clix Player is a general-purpose music player and website, not a service designed to collect personal information from children. The app does not provide a child account or profile system.</p>
+<h2>7. Security</h2>
+<p>We aim to keep the app’s local data and temporary Cast media access limited to the functions described in this policy. No app, device, network connection or storage method can be guaranteed to be completely secure. Keep your device updated and protect any backup files you create, especially if they include audio.</p>
+<h2>8. Changes to this policy</h2>
+<p>This policy may be updated when the app, website or their data practices change. The latest version will be published at <a href="https://clixplayer.com/privacy-policy">clixplayer.com/privacy-policy</a>. The “Last updated” date at the top indicates the latest revision.</p>
+<h2>9. Contact</h2>
+<p>For privacy questions or requests, contact the project through the <a href="https://github.com/yellowhicmd/ClixPlayer/issues" rel="noopener" target="_blank">Clix Player GitHub support page</a>. Please do not post private or sensitive personal information in a public issue.</p>
+<p class="small">This policy describes the behaviour found in the project source reviewed for this release. It is general privacy information, not legal advice. If the app or website adds analytics, advertising, accounts, cloud services or other data processing, this policy should be updated before those features are released.</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<div class="footer__grid">
+<div class="footer__brand"><a class="brand" href="/"><span class="brand__name">Clix <em>Player</em></span></a><p>A local music player for Android.</p></div>
+<div><h3>Explore</h3><div class="footer__links"><a href="/">Home</a><a href="/features/">Features</a><a href="/screenshots/">Screenshots</a><a href="/about/">About</a></div></div>
+<div><h3>Project</h3><div class="footer__links"><a href="https://github.com/yellowhicmd/ClixPlayer" rel="noopener" target="_blank">GitHub</a><a href="https://github.com/yellowhicmd/ClixPlayer/issues" rel="noopener" target="_blank">Support</a></div></div>
+<div><h3>More</h3><div class="footer__links"><a href="/privacy-policy">Privacy Policy</a></div></div>
+</div>
+<div class="footer__bottom"><span>© <span data-year="">2026</span> Clix Player</span><span>Android music player · local playback</span></div>
+</div>
+</footer>
+<script defer="" src="/js/app.js"></script>
+</body>
+</html>
+

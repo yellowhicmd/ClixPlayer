@@ -1,0 +1,40 @@
+# Gradle caches and generated builds
+.gradle/
+.kotlin/
+**/build/
+
+# Android local configuration
+local.properties
+
+# Generated Android packages
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Java/Kotlin generated files
+*.class
+
+# Signing credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+key.properties
+
+# IDE files
+.idea/
+*.iml
+
+# Heap dumps and temporary files
+*.hprof
+*.log
+*.tmp
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# AndroidIDE project metadata
+.cg/
