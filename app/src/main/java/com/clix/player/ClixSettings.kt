@@ -193,6 +193,7 @@ fun SettingsScreen(
     onPersistentShuffleChange: (Boolean) -> Unit,
     onBack: () -> Unit
 ) {
+    val isFdroidBuild = LocalContext.current.packageName.endsWith(".fdroid")
     var query by rememberSaveable { mutableStateOf("") }
     var showUnsupportedWallpaperDialog by rememberSaveable { mutableStateOf(false) }
     var showExcludedFolders by rememberSaveable { mutableStateOf(false) }
@@ -207,7 +208,7 @@ fun SettingsScreen(
         Triple("Playback", "Playback behaviour and audio output", "Configure playback behaviour and audio output."),
         Triple("Audio equalizer", "Sound effects and equalizer", "Adjust audio frequencies and sound output."),
         Triple("Backup & Restore", "Export and recover your personal data", "Back up playlists, preferences and metadata."),
-        Triple("App Update", "Check for the latest version", "View release notes and install updates from GitHub."),
+        Triple("App Update", "Check for the latest version", "Check for updates and view release notes."),
         Triple("Device Capabilities", "Playback hardware and format compatibility", "View audio capabilities, local storage and generate a private diagnostic report."),
         Triple("About", "Clix Player information and repository", "Version, GitHub repository and acknowledgements.")
     )
@@ -218,7 +219,7 @@ fun SettingsScreen(
         val searchText: String = "",
         val isOption: Boolean = false
     )
-    val optionIndex = remember {
+    val optionIndex = remember(isFdroidBuild) {
         listOf(
             SettingsSearchResult("Theme mode", "Choose Light, Dark or follow the system", "Appearance", "appearance light dark system theme mode", true),
             SettingsSearchResult("Accent colour", "Choose the app highlight colour", "Appearance", "appearance accent color colour palette primary", true),
@@ -243,12 +244,12 @@ fun SettingsScreen(
             SettingsSearchResult("Include local audio files", "Include music files in a local backup", "Backup & Restore", "backup music songs audio files", true),
             SettingsSearchResult("Create .clix backup", "Export playlists, preferences and metadata", "Backup & Restore", "export save backup", true),
             SettingsSearchResult("Restore .clix backup", "Recover data from a Clix Player backup", "Backup & Restore", "import restore recover", true),
-            SettingsSearchResult("Check for updates", "Check the latest GitHub release", "App Update", "update latest version release", true),
+            SettingsSearchResult("Check for updates", "Check for the latest app version", "App Update", "update latest version release", true),
             SettingsSearchResult("Download APK", "Download the latest app installer", "App Update", "install apk download", true),
             SettingsSearchResult("Audio capabilities", "View supported audio effects and formats", "Device Capabilities", "audio hardware codec format", true),
             SettingsSearchResult("Diagnostic report", "Generate a private device diagnostic report", "Device Capabilities", "diagnostics report device", true),
             SettingsSearchResult("GitHub repository", "Open the Clix Player source repository", "About", "github source code repository", true)
-        )
+        ).filterNot { isFdroidBuild && it.title == "Download APK" }
     }
     val filtered = remember(query, settings, optionIndex) {
         if (query.isBlank()) settings.map { (title, subtitle, _) ->
@@ -794,7 +795,13 @@ private fun AppUpdateSettings() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var checking by remember { mutableStateOf(false) }
-    var status by remember { mutableStateOf("Check GitHub for the latest Clix Player release.") }
+    val isFdroidBuild = remember(context) { context.packageName.endsWith(".fdroid") }
+    var status by remember(isFdroidBuild) {
+        mutableStateOf(
+            if (isFdroidBuild) "Updates are delivered through the F-Droid client."
+            else "Check GitHub for the latest Clix Player release."
+        )
+    }
     var version by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
     var apkUrl by remember { mutableStateOf("") }
@@ -843,7 +850,13 @@ private fun AppUpdateSettings() {
                 Text(notes, color = MaterialTheme.colorScheme.onSurface, fontSize = 13.sp)
             }
         }
-        Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+        if (isFdroidBuild) {
+            Text(
+                "Open F-Droid to check for and install Clix Player updates.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp
+            )
+        } else Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
             Button(onClick = {
                 checking = true; status = "Checking GitHub Releases…"
                 scope.launch {
@@ -889,7 +902,9 @@ private fun AppUpdateSettings() {
                 }) { Text("Download APK") }
             }
         }
-        Text("Updates are sourced from github.com/yellowhicmd/ClixPlayer/releases. Android controls the final installation permission.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+        if (!isFdroidBuild) {
+            Text("Updates are sourced from github.com/yellowhicmd/ClixPlayer/releases. Android controls the final installation permission.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+        }
     }
 }
 

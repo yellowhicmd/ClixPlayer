@@ -4,6 +4,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val fdroidBuild = providers.gradleProperty("fdroidBuild").orNull == "true"
+
 android {
     namespace = "com.clix.player"
     compileSdk {
@@ -17,11 +19,23 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
     }
 
     buildFeatures {
         compose = true
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("full") {
+            dimension = "distribution"
+        }
+        create("fdroid") {
+            dimension = "distribution"
+            applicationIdSuffix = ".fdroid"
+            versionName = "1.0.0"
+        }
     }
 
     buildTypes {
@@ -29,7 +43,9 @@ android {
             // Use the local debug key only so this test-release APK can be installed
             // directly over the development build for a fair on-device comparison.
             // Replace this with a private release keystore before publishing.
-            signingConfig = signingConfigs.getByName("debug")
+            if (!fdroidBuild) {
+                signingConfig = signingConfigs.getByName("debug")
+            }
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
@@ -63,9 +79,9 @@ dependencies {
     // Media3 playback engine and background media session
     implementation("androidx.media3:media3-exoplayer:1.9.1")
     implementation("androidx.media3:media3-session:1.9.1")
-    implementation("androidx.media3:media3-cast:1.9.1")
     implementation("com.github.Adonai:jaudiotagger:2.3.14")
 
+    add("fullImplementation", "androidx.media3:media3-cast:1.9.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
 

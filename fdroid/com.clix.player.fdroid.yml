@@ -1,0 +1,31 @@
+Categories:
+  - Multimedia
+License: GPL-3.0-only
+AuthorName: yellowhicmd
+Summary: A feature-rich offline music player
+Description: |-
+  Clix Player is an offline music player with a modern interface and
+  customizable playback experience. It includes a music library, playlists,
+  equalizer, listening statistics, metadata and artwork tools, and backup
+  and restore. This F-Droid edition excludes Google Cast.
+
+SourceCode: https://github.com/yellowhicmd/ClixPlayer
+IssueTracker: https://github.com/yellowhicmd/ClixPlayer/issues
+Changelog: https://github.com/yellowhicmd/ClixPlayer/releases
+
+RepoType: git
+Repo: https://github.com/yellowhicmd/ClixPlayer
+
+AutoUpdateMode: Version v%v
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: REPLACE_WITH_FULL_40_CHARACTER_COMMIT_SHA
+    gradle:
+      - fdroid
+    gradleprops:
+      - fdroidBuild=true

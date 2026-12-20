@@ -2010,7 +2010,7 @@ fun ClixPlayerApp(
     var showPlaybackStopped by remember { mutableStateOf(false) }
     val dismissMiniPlayer = {
         // The Activity owns MediaController and pending playback state; this callback
-        // stops the active local/Cast session and clears its queue.
+        // stops the active playback session and clears its queue.
         onDismissMiniPlayer()
         miniPlayerDismissed = true
         showPlaybackStopped = true
@@ -2653,11 +2653,7 @@ fun ClixPlayerApp(
                             ),
                             modifier = Modifier.weight(1f)
                         )
-                        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.size(46.dp)) {
-                            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                                ClixCastRouteButton(modifier = Modifier.size(46.dp))
-                            }
-                        }
+                        ClixHeaderDistributionAction(modifier = Modifier.size(46.dp))
                         Spacer(Modifier.width(8.dp))
                         Surface(onClick = { selectedTab = "Library"; selectedLibrarySection = "Favourites" }, shape = CircleShape, color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.size(46.dp)) {
                             Box(contentAlignment = Alignment.Center) {
@@ -4679,9 +4675,7 @@ fun NowPlayingScreen(
                     modifier = Modifier.size(if (isWideLayout) 21.dp else 24.dp)
                 )
             }
-            // Use the same native Media3 route button as the Home header so the
-            // player exposes the exact same Android Cast picker and permission flow.
-            ClixCastRouteButton(modifier = Modifier.size(if (isWideLayout) 38.dp else 48.dp))
+            ClixPlayerDistributionAction(modifier = Modifier.size(if (isWideLayout) 38.dp else 48.dp))
             IconButton(onClick = { showQueueSheet = true }, modifier = Modifier.size(if (isWideLayout) 38.dp else 48.dp)) {
                 Icon(Icons.Default.QueueMusic, contentDescription = "Up Next", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(if (isWideLayout) 23.dp else 26.dp))
             }
