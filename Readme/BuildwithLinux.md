@@ -1,6 +1,6 @@
 # Build Clix Player on Linux
 
-[← Back to README](README.md)
+[← Back to README](../README.md)
 
 This guide explains how to build the Clix Player Android application as an APK on Linux using the project's Gradle Wrapper.
 
@@ -185,4 +185,4 @@ An update must use a compatible package identity and signing certificate. If the
 
 ---
 
-[← Back to README](README.md) · [Build on Windows](BuildwithWindows.md)
+[← Back to README](../README.md) · [Build on Windows](BuildwithWindows.md)
