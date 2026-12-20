@@ -84,15 +84,9 @@ Music organisation, playback queues, listening history, statistics, and backups 
 
 Additional application screenshots:
 
-> **TODO:** Replace the following placeholders with actual application screenshots.
-
-| Home / Library | Now Playing |
-|---|---|
-| `pictures/screenshot-home.png` | `pictures/screenshot-player.png` |
-
-| Equaliser | Settings |
-|---|---|
-| `pictures/screenshot-equalizer.png` | `pictures/screenshot-settings.png` |
+| Home / Library | Equaliser | Settings |
+|---|---|---|
+| ![Home / Library](pictures/screenshot-home.jpg) | ![Equaliser](pictures/screenshot-equalizer.jpg) | ![Settings](pictures/screenshot-settings.jpg) |
 
 ---
 
@@ -251,7 +245,10 @@ ClixPlayer/
 │
 ├── pictures/
 │   ├── Banner1.png
-│   └── Banner2.png
+│   ├── Banner2.png
+│   ├── screenshot-home.jpg
+│   ├── screenshot-equalizer.jpg
+│   └── screenshot-settings.jpg
 │
 ├── .github/
 │   └── workflows/
@@ -261,7 +258,7 @@ ClixPlayer/
 ├── gradle/
 ├── gradlew
 ├── gradlew.bat
-├── COPYING
+├── LICENSE
 └── README.md
 ```
 
@@ -465,7 +462,7 @@ You can redistribute and/or modify Clix Player under the terms of the GNU Genera
 
 Clix Player is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of **MERCHANTABILITY** or **FITNESS FOR A PARTICULAR PURPOSE**. See the GNU General Public License for more details.
 
-- Full license text: [COPYING](COPYING)
+- Full license text: [LICENSE](LICENSE)
 - Official license: [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0)
 
 Third-party libraries, dependencies, and assets may be subject to their own licenses. Their respective notices and license terms remain applicable.
