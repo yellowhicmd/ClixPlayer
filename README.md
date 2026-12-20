@@ -179,6 +179,8 @@ Preserve your Clix Player experience using the custom `.clix` backup format.
 
 The previous playback queue is intentionally not restored.
 
+See [Backup and Restore](#backup-and-restore) for more information.
+
 ### Personalisation
 
 Make the application look and feel the way you prefer.
@@ -212,8 +214,6 @@ Clix Player is built using native Android technologies.
 
 ### Build Configuration
 
-The following versions are based on the current project configuration.
-
 | Component | Version / Configuration |
 |---|---|
 | Gradle | 9.8.2 |
@@ -223,15 +223,16 @@ The following versions are based on the current project configuration.
 | Android target SDK | 35 |
 | Minimum SDK | 26 |
 | Compose BOM | 2026.12.00 |
+| Activity Compose | 1.11.0 |
 | Material 3 | 1.5.0 |
-| Media3 | 1.9.1 |
+| Android Media3 | 1.9.1 |
 | Java compatibility | 17 |
 
 ---
 
 ## Project Structure
 
-The Android application lives at the repository root. The website is maintained separately inside `/web`. Build instructions are maintained inside `/Readme`.
+The Android application lives at the repository root. The website is maintained separately inside `/web`. Platform-specific build guides are maintained inside `/Readme`.
 
 ```text
 ClixPlayer/
@@ -247,16 +248,16 @@ ClixPlayer/
 ├── web/
 │   └── Website source files
 │
+├── Readme/
+│   ├── BuildwithWindows.md
+│   └── BuildwithLinux.md
+│
 ├── pictures/
 │   ├── Banner1.png
 │   ├── Banner2.png
 │   ├── screenshot-home.jpg
 │   ├── screenshot-equalizer.jpg
 │   └── screenshot-settings.jpg
-│
-├── Readme/
-│   ├── BuildwithWindows.md
-│   └── BuildwithLinux.md
 │
 ├── .github/
 │   └── workflows/
@@ -276,17 +277,30 @@ This is a simplified overview, not an exhaustive list of every project file.
 
 ## Getting Started
 
+You can build Clix Player from source using Android Studio or another compatible Android development environment.
+
+This section provides the essential instructions for building the application. More detailed platform-specific instructions are available in the separate build guides.
+
 ### Prerequisites
 
 To build Clix Player locally, you will need:
 
 - Android Studio or a compatible Android development environment.
 - JDK 17.
-- Android SDK and the SDK components required by the project.
+- Android SDK 37.1.
 - Git.
 - An internet connection for downloading build dependencies.
 
+### Platform-specific build guides
+
+For more detailed instructions, including environment setup and troubleshooting:
+
+- **Windows:** [BuildwithWindows.md](Readme/BuildwithWindows.md)
+- **Linux:** [BuildwithLinux.md](Readme/BuildwithLinux.md)
+
 ### 1. Clone the repository
+
+Open a terminal and run:
 
 ```bash
 git clone https://github.com/yellowhicmd/ClixPlayer.git
@@ -300,10 +314,18 @@ cd ClixPlayer
 
 ### 2. Build a Debug APK
 
-Run:
+Run the following command from the project root:
+
+**Windows:**
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+**Linux:**
 
 ```bash
-./gradlew :app:assembleDebug --console=plain
+./gradlew :app:assembleDebug
 ```
 
 The generated APK is normally located under:
@@ -316,10 +338,22 @@ app/build/outputs/apk/debug/
 
 ### 3. Build a Release APK
 
-Run:
+**Windows:**
+
+```powershell
+.\gradlew.bat :app:assembleRelease
+```
+
+**Linux:**
 
 ```bash
-./gradlew :app:assembleRelease --console=plain
+./gradlew :app:assembleRelease
+```
+
+For AndroidIDE / Code-on-the-Go, the following command is used:
+
+```bash
+bash ./gradlew -Pandroid.aapt2FromMavenOverride=/data/data/com.itsaky.androidide/files/home/android-sdk/build-tools/36.0.0/aapt2 :app:assembleRelease -x :app:produceReleaseComposeMapping -x :app:mergeReleaseComposeMapping -x :app:lintVitalAnalyzeRelease --console=plain
 ```
 
 The generated release APK is normally located under:
@@ -330,12 +364,13 @@ app/build/outputs/apk/release/
 
 Release builds are recommended for evaluating application performance.
 
-### Platform-specific build instructions
+**Publishing note:** The current release configuration uses a local debug signing key for development and testing. A private release keystore must be configured before publishing production releases.
 
-For more detailed instructions, including environment setup and platform-specific commands, see:
+### 4. Install the APK
 
-- [Build Clix Player on Windows](Readme/BuildwithWindows.md)
-- [Build Clix Player on Linux](Readme/BuildwithLinux.md)
+After building, locate the generated APK in the appropriate output directory and install it on a compatible Android device.
+
+For additional setup details and troubleshooting, refer to the platform-specific build guides linked above.
 
 ---
 
@@ -469,7 +504,7 @@ When reporting a bug, include:
 
 ---
 
-## License
+## License [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 Clix Player is free software licensed under the **GNU General Public License, version 3.0 or any later version (GPL-3.0-or-later)**.
 
