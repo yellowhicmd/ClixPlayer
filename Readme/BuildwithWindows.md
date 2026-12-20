@@ -1,6 +1,6 @@
 # Build Clix Player on Windows
 
-[← Back to Repository](https://github.com/yellowhicmd/ClixPlayer/tree/main/Readme)
+[← Back to Repository](https://github.com/yellowhicmd/clixplayer)
 
 This guide explains how to build the Clix Player Android application as an APK on Windows using the project's Gradle Wrapper.
 
@@ -148,4 +148,4 @@ An in-place update requires a compatible package identity and signing certificat
 
 ---
 
-[← Back to Repository](https://github.com/yellowhicmd/ClixPlayer/tree/main/Readme) · [Build on Linux](BuildwithLinux.md)
+[← Back to Repository](https://github.com/yellowhicmd/clixplayer) · [Build on Linux](BuildwithLinux.md)
