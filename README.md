@@ -1,173 +1,503 @@
-<div align="center">
-
-<img src="pictures/Banner-1.png" alt="Clix Player" width="100%">
 
 # Clix Player
 
-### Your music. Your device. Your experience.
+<p align="center">
+  <img src="pictures/Banner1.png" alt="Clix Player — Android music player" width="100%">
+</p>
 
-A modern, customizable offline music player for Android.
+<p align="center">
+  **Your music. Your library. Your experience.**
+</p>
 
-[![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
-[![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4)](https://developer.android.com/compose)
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+<p align="center">
+  A native Android music player for your locally stored music, featuring library management, playback controls, audio customisation, personalisation, and backup tools.
+</p>
 
-[Website](https://clixplayer.pages.dev/) · [Releases](https://github.com/yellowhicmd/ClixPlayer/releases) · [Report an issue](https://github.com/yellowhicmd/ClixPlayer/issues)
+<p align="center">
+  <a href="https://github.com/yellowhicmd/ClixPlayer">GitHub</a> ·
+  <a href="https://github.com/yellowhicmd/ClixPlayer/releases/latest">Download</a> ·
+  <a href="https://clixplayer.pages.dev">Website</a> ·
+  <a href="https://github.com/yellowhicmd/ClixPlayer/issues">Report an issue</a>
+</p>
 
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android-green" alt="Platform: Android">
+  <img src="https://img.shields.io/badge/Language-Kotlin-purple" alt="Language: Kotlin">
+  <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-blue" alt="UI: Jetpack Compose">
+  <img src="https://img.shields.io/badge/Playback-Offline-orange" alt="Offline playback">
+  <img src="https://img.shields.io/badge/Version-1.0-informational" alt="Version 1.0">
+  <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg" alt="License: GPL-3.0-or-later"></a>
+</p>
 
 ---
 
-## About Clix Player
+## Table of Contents
 
-Clix Player is a native Android music player for people who want to enjoy and manage music already stored on their devices. It combines a modern Material 3 interface with local music playback, library organization, audio controls, personalization, listening history and a dedicated backup format.
+- [About](#about)
+- [Philosophy](#philosophy)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Download](#download)
+- [Permissions](#permissions)
+- [Backup and Restore](#backup-and-restore)
+- [Known Issues and Limitations](#known-issues-and-limitations)
+- [Website](#website)
+- [Contributing](#contributing)
+- [License](#license)
+- [Links](#links)
 
-Clix Player is **not a music-streaming service** and does not require a streaming subscription. Its purpose is to give your local music library a complete, polished home.
+---
+
+## About
+
+Clix Player is a native Android application for playing and managing music stored on your device.
+
+It is designed around local and offline music playback. It is **not a music streaming service**, and it is **not a web application wrapped inside an Android app**.
+
+Built with Kotlin, Jetpack Compose, and Android Media3, Clix Player provides tools for organising a music collection, controlling playback, customising audio, personalising the interface, and preserving application data.
+
+Users can browse and manage music by songs, albums, artists, playlists, and folders.
+
+## Philosophy
+
+Clix Player is built around three principles.
+
+### Local music first
+
+Your music library is stored on your device. Clix Player focuses on playing and organising your existing audio files rather than requiring an online streaming subscription.
+
+### Personalisation
+
+A music player should be adaptable to its user. Clix Player includes options for themes, colours, artwork, app icons, playback, and equaliser settings.
+
+### Control over your library
+
+Music organisation, playback queues, listening history, statistics, and backups should remain accessible and manageable by the user.
 
 ## Screenshots
 
-<div align="center">
-<img src="web/assets/screenshots/home.jpg" alt="Clix Player home screen" width="300">
-</div>
+<p align="center">
+  <img src="pictures/Banner2.png" alt="Clix Player interface preview" width="100%">
+</p>
 
-More genuine application screenshots are available on the [Clix Player website](https://clixplayer.pages.dev/screenshots/).
+Additional application screenshots:
 
-## Features
-
-### Music library
-- Browse local music by **Songs, Albums, Artists, Playlists and Folders**.
-- Search your music library from its dedicated search area.
-- Shuffle the complete library, or use available album and artist shuffle actions.
-- View folder paths and manage excluded folders.
-- Reorder supported library tabs and personalize library organization.
-- Open dedicated album and artist views.
-
-### Playback experience
-- Play, pause, skip forward and return to the previous track.
-- Continue listening while using other apps with background playback.
-- Use the persistent mini-player while navigating the application.
-- Open the full Now Playing screen from the mini-player.
-- View and manage the **Next Up** queue.
-- Reorder or remove queued tracks and undo supported queue changes.
-- Use Android media-session controls where available.
-- Adjust playback speed.
-
-### Equalizer and audio effects
-- Choose built-in equalizer presets, including Flat and Pop.
-- Adjust available frequency bands and create a custom sound profile.
-- Undo the most recent supported equalizer adjustment.
-- Reset to the currently selected preset.
-- Use Bass Boost, Virtualizer and Loudness Enhancer when the device exposes support for them. Unsupported effects are unavailable rather than being presented as working controls.
-
-### Artwork and music information
-- Display available album and artist artwork.
-- Use custom artwork for supported album and artist views.
-- Work with metadata available in local music files.
-
-### Listening history and statistics
-- Keep track of recently played music.
-- View supported listening statistics and play counts.
-- Preserve supported listening data through Clix backups.
-
-### Backup and restore
-Clix Player uses its own `.clix` backup format. The backup system is designed to preserve the wider Clix experience, not just a list of songs. Depending on the selected backup mode and available data, this includes settings, supported listening history and statistics, artwork, equalizer configuration and library preferences.
-
-- Create backups with or without including audio files.
-- Restore supported application data from a `.clix` backup.
-- Match music using available identifiers such as hashes, metadata and duration, with file-based fallback matching where applicable.
-- Review restore choices when the installation already contains data.
-- The current playback queue is intentionally not restored.
-
-Keep a separate copy of important audio files. A backup without audio files relies on the original music remaining available for matching.
-
-### Personalization
-- Light and dark appearance options.
-- System wallpaper-based colors, with manual accent customization available.
-- Supported library and interface preferences.
-- Available light and dark launcher icon variants.
-
-### Casting
-Clix Player includes a cast control backed by AndroidX Media3 Cast. Available destinations and casting behavior depend on the device, network and compatible receiver setup.
-
-## Technology
-
-| Component | Technology |
-|---|---|
-| Language | Kotlin |
-| UI | Jetpack Compose |
-| Design system | Material 3 |
-| Playback | AndroidX Media3 / ExoPlayer |
-| Media controls and session | AndroidX Media3 MediaSession |
-| Casting | AndroidX Media3 Cast |
-| Music metadata | Jaudiotagger |
-| Build system | Gradle |
-
-## Project structure
-
-```text
-ClixPlayer/
-├── app/                  # Native Android application
-├── gradle/               # Gradle wrapper configuration
-├── web/                  # Clix Player website source
-├── README.md             # Project overview and documentation
-├── BuildwithWindows.md   # Build APK on Windows
-└── BuildwithLinux.md     # Build APK on Linux
-```
-
-## Build from source
-
-You can build Clix Player on Windows or Linux. The platform-specific guides provide setup instructions and commands.
-
-- **[Build an APK on Windows](BuildwithWindows.md)**
-- **[Build an APK on Linux](BuildwithLinux.md)**
-
-The project uses Gradle Wrapper, so a separate Gradle installation is not required. The checked-in wrapper specifies Gradle **9.8.2**. The Android build configuration uses Android Gradle Plugin **9.4.0**, Kotlin Compose plugin **2.4.10**, Java **17** compatibility, and Android SDK platform **37.1**.
-
-## Download
-
-Get the latest published APK from [GitHub Releases](https://github.com/yellowhicmd/ClixPlayer/releases). Check the release notes and make sure you download the intended release.
-
-## Website
-
-The official website is [clixplayer.pages.dev](https://clixplayer.pages.dev/). Its source is maintained in the repository's `web/` directory and is deployed as a static site on Cloudflare Pages.
-
-- [Home](https://clixplayer.pages.dev/)
-- [Features](https://clixplayer.pages.dev/features/)
-- [Screenshots](https://clixplayer.pages.dev/screenshots/)
-- [About](https://clixplayer.pages.dev/about/)
-- [Privacy policy](https://clixplayer.pages.dev/privacy-policy)
-
-## Permissions and privacy
-
-Android permissions are declared for specific application functions. Depending on Android version and the feature being used, these include access to local audio, background media playback, audio settings and network/device discovery functions used by casting. The manifest also declares legacy external-storage permissions with Android-version limits for older devices.
-
-Clix Player's core purpose is local music playback. Review Android's permission prompts on your device and the [Privacy Policy](https://clixplayer.pages.dev/privacy-policy) for further information.
-
-## Known limitations and notes
-
-- The availability of individual audio effects depends on the Android device and its audio-effect implementation.
-- Casting requires a compatible receiver and a suitable network environment.
-- Music-library visibility depends on Android media access and the files being indexed or otherwise accessible.
-- Restoring a backup without audio files requires the original audio to be present for successful matching.
-- Debug and release builds can have different runtime performance characteristics. Use a release build when evaluating normal-use performance.
-- The current Gradle release configuration signs the release variant with the **debug signing configuration** (as explicitly noted in `app/build.gradle.kts`). This is suitable for local testing, not a secure public release-signing setup. Configure a private release keystore before publishing your own distributable build.
-
-## Contributing and issue reports
-
-Bug reports, suggestions and contributions are welcome. Please include the device model, Android version, Clix Player version and clear reproduction steps when reporting a problem.
-
-- [Open an issue](https://github.com/yellowhicmd/ClixPlayer/issues)
-- [View the repository](https://github.com/yellowhicmd/ClixPlayer)
-
-## License
-
-Clix Player is intended to be distributed under **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. See the repository's `LICENSE` file when present, or read the [official GNU GPL v3 text](https://www.gnu.org/licenses/gpl-3.0.txt). The program is distributed without warranty, to the extent permitted by applicable law; see the license for the complete warranty disclaimer and terms.
+| Home / Library | Equaliser | Settings |
+|---|---|---|
+| ![Home / Library](pictures/screenshot-home.jpg) | ![Equaliser](pictures/screenshot-equalizer.jpg) | ![Settings](pictures/screenshot-settings.jpg) |
 
 ---
 
-<div align="center">
-<img src="pictures/Banner-2.png" alt="Clix Player" width="100%">
+## Features
 
-**Clix Player — Made for your music.**
-</div>
+### Library
+
+Organise and navigate your music collection.
+
+- Browse songs, albums, artists, playlists, and folders.
+- Search your music library.
+- Shuffle all songs.
+- Shuffle albums and artists.
+- Open dedicated album and artist detail screens.
+- Exclude selected folders from the library.
+- Reorder library tabs.
+- View music organised by folder location.
+
+### Playback
+
+A local playback experience with system integration.
+
+- Play and pause controls.
+- Previous and next track controls.
+- Adjustable playback speed.
+- Background playback.
+- Persistent mini-player.
+- Full-screen Now Playing interface.
+- Next Up queue.
+- Android MediaSession integration.
+- System media controls and playback notifications.
+
+### Queue
+
+Manage upcoming music.
+
+- View upcoming tracks.
+- Reorder queued songs.
+- Remove individual tracks.
+- Undo queue removals.
+- View queue history.
+
+### Audio
+
+Customise sound using the built-in equaliser.
+
+- Equaliser presets, including Flat and Pop.
+- Adjustable equaliser bands.
+- Custom equaliser configurations.
+- Undo recent equaliser changes.
+- Reset to the selected preset.
+- Equaliser history.
+- Device audio capability detection.
+- Bass Boost, Virtualizer, and Loudness Enhancer where supported.
+
+**Note:** Audio effects depend on Android's audio implementation and device support. Not every effect is available on every device.
+
+### Artwork and Metadata
+
+Personalise the appearance and information associated with your music.
+
+- Album artwork.
+- Artist artwork.
+- Custom cover artwork.
+- View music metadata.
+- Edit supported metadata fields.
+
+### Listening Statistics
+
+Keep track of listening activity.
+
+- Listening history.
+- Recently played tracks.
+- Individual play counts.
+
+### Backup and Restore
+
+Preserve your Clix Player experience using the custom `.clix` backup format.
+
+- Create backups with or without audio files.
+- Preserve listening statistics and history.
+- Preserve recently played tracks and play counts.
+- Preserve application settings.
+- Preserve custom artwork.
+- Preserve equaliser configurations.
+- Preserve library tab order.
+- Prompt before overwriting existing application data.
+- Match restored songs using file hashes, metadata, and duration, with file-based fallback matching.
+
+The previous playback queue is intentionally not restored.
+
+### Personalisation
+
+Make the application look and feel the way you prefer.
+
+- Light and dark themes.
+- Material You wallpaper-based colours.
+- Manual accent colour selection.
+- Custom application icon.
+
+### Casting
+
+- Cast button using Android's default casting functionality.
+
+Additional integrations are deferred to a future release, currently planned for v1.1.
+
+---
+
+## Technology Stack
+
+Clix Player is built using native Android technologies.
+
+| Technology | Purpose |
+|---|---|
+| Kotlin | Primary programming language |
+| Jetpack Compose | Native declarative UI |
+| Material 3 / Material You | Interface design system |
+| Android Media3 | Media playback infrastructure |
+| ExoPlayer | Audio playback engine |
+| MediaSession | System playback integration |
+| Gradle Kotlin DSL | Build configuration |
+
+### Build Configuration
+
+The following versions are based on the current project configuration.
+
+| Component | Version / Configuration |
+|---|---|
+| Gradle | 9.8.2 |
+| Android Gradle Plugin | 9.4.0 |
+| Kotlin Compose Plugin | 2.4.10 |
+| Android compile SDK | 37.1 |
+| Android target SDK | 35 |
+| Minimum SDK | 26 |
+| Compose BOM | 2026.12.00 |
+| Material 3 | 1.5.0 |
+| Media3 | 1.9.1 |
+| Java compatibility | 17 |
+
+---
+
+## Project Structure
+
+The Android application lives at the repository root. The website is maintained separately inside `/web`. Build instructions are maintained inside `/Readme`.
+
+```text
+ClixPlayer/
+│
+├── app/
+│   └── src/
+│       └── main/
+│           ├── java/
+│           │   └── com/clix/player/
+│           ├── res/
+│           └── AndroidManifest.xml
+│
+├── web/
+│   └── Website source files
+│
+├── pictures/
+│   ├── Banner1.png
+│   ├── Banner2.png
+│   ├── screenshot-home.jpg
+│   ├── screenshot-equalizer.jpg
+│   └── screenshot-settings.jpg
+│
+├── Readme/
+│   ├── BuildwithWindows.md
+│   └── BuildwithLinux.md
+│
+├── .github/
+│   └── workflows/
+│
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle/
+├── gradlew
+├── gradlew.bat
+├── LICENSE
+└── README.md
+```
+
+This is a simplified overview, not an exhaustive list of every project file.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+To build Clix Player locally, you will need:
+
+- Android Studio or a compatible Android development environment.
+- JDK 17.
+- Android SDK and the SDK components required by the project.
+- Git.
+- An internet connection for downloading build dependencies.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/yellowhicmd/ClixPlayer.git
+```
+
+Enter the project directory:
+
+```bash
+cd ClixPlayer
+```
+
+### 2. Build a Debug APK
+
+Run:
+
+```bash
+./gradlew :app:assembleDebug --console=plain
+```
+
+The generated APK is normally located under:
+
+```text
+app/build/outputs/apk/debug/
+```
+
+**Performance note:** Debug builds are noticeably slower than release builds. Release builds use R8 optimisation, which significantly improves performance. For realistic performance testing, use a release build rather than judging performance from a debug build.
+
+### 3. Build a Release APK
+
+Run:
+
+```bash
+./gradlew :app:assembleRelease --console=plain
+```
+
+The generated release APK is normally located under:
+
+```text
+app/build/outputs/apk/release/
+```
+
+Release builds are recommended for evaluating application performance.
+
+### Platform-specific build instructions
+
+For more detailed instructions, including environment setup and platform-specific commands, see:
+
+- [Build Clix Player on Windows](Readme/BuildwithWindows.md)
+- [Build Clix Player on Linux](Readme/BuildwithLinux.md)
+
+---
+
+## Download
+
+The latest published Android release is available here:
+
+[**Download Clix Player — Latest Release**](https://github.com/yellowhicmd/ClixPlayer/releases/latest)
+
+Visit the Releases page for available versions, release notes, and APK downloads.
+
+[View all releases](https://github.com/yellowhicmd/ClixPlayer/releases)
+
+---
+
+## Permissions
+
+Clix Player is designed for local music playback.
+
+Its media access is used to:
+
+- Discover audio files stored on the device.
+- Display songs and associated music information.
+- Play locally stored audio.
+- Access music files through supported Android media access mechanisms.
+
+The application does not require a music streaming account to play local music.
+
+Android media permissions and access behaviour can vary depending on the Android version.
+
+---
+
+## Backup and Restore
+
+Clix Player uses its own `.clix` backup format to preserve application data.
+
+Two backup modes are available:
+
+1. **Backup without audio files:** Preserves supported Clix Player data without including the actual music files.
+2. **Backup with audio files:** Includes the music files along with supported application data.
+
+### Data preserved
+
+The backup system is designed to preserve:
+
+- Listening statistics.
+- Listening history.
+- Recently played tracks.
+- Play counts.
+- Application settings.
+- Custom artwork.
+- Equaliser configuration.
+- Library tab order.
+
+### Song matching
+
+During restoration, Clix Player attempts to identify existing music using:
+
+1. File hashes.
+2. Music metadata.
+3. Track duration.
+4. File-based fallback matching.
+
+This helps reconnect restored library information with existing music files.
+
+### Restoration safeguards
+
+- The application prompts the user before overwriting existing data.
+- The previous playback queue is not restored.
+- Backups without audio files require the corresponding music files to be available separately for normal playback.
+
+**Important:** Keep an additional copy of important music and backup files. Do not treat a single backup archive as the only copy of your personal music collection.
+
+---
+
+## Known Issues and Limitations
+
+The following limitations are currently known or intentional:
+
+- **Debug performance:** Debug builds can be noticeably slower than release builds because release builds use R8 optimisation.
+- **Audio effects:** Bass Boost, Virtualizer, and Loudness Enhancer availability depends on device support.
+- **Android compatibility:** Media access and certain system behaviours can differ across Android versions and device manufacturers.
+- **Deferred integrations:** Some additional integrations are planned for v1.1 and are not part of the current release.
+- **Casting:** Casting uses Android's default casting functionality and depends on compatible devices and system services.
+
+Further issues can be reported through [GitHub Issues](https://github.com/yellowhicmd/ClixPlayer/issues).
+
+---
+
+## Website
+
+The official Clix Player website is maintained in the `/web` directory of this repository.
+
+**Website:** [https://clixplayer.pages.dev](https://clixplayer.pages.dev)
+
+The website is separate from the Android application:
+
+- Android application source: repository root.
+- Website source: `/web`.
+- Website deployment: Cloudflare Pages.
+
+Changes to the website can be maintained and deployed independently of the Android application.
+
+---
+
+## Contributing
+
+Contributions, suggestions, and bug reports are welcome.
+
+Before submitting a contribution:
+
+1. Check existing issues to avoid duplicating reports.
+2. Describe the problem or proposed improvement clearly.
+3. Keep changes focused on the intended issue.
+4. Preserve existing application functionality and compatibility.
+5. Test relevant changes before submitting a pull request.
+
+### Reporting Bugs
+
+When reporting a bug, include:
+
+- Android version.
+- Device model.
+- Clix Player version.
+- Steps to reproduce the issue.
+- Expected behaviour.
+- Actual behaviour.
+- Relevant logs or screenshots, when available.
+
+[Report a bug or request a feature](https://github.com/yellowhicmd/ClixPlayer/issues).
+
+---
+
+## License
+
+Clix Player is free software licensed under the **GNU General Public License, version 3.0 or any later version (GPL-3.0-or-later)**.
+
+You can redistribute and/or modify Clix Player under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+Clix Player is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of **MERCHANTABILITY** or **FITNESS FOR A PARTICULAR PURPOSE**. See the GNU General Public License for more details.
+
+- Full license text: [LICENSE](LICENSE)
+- Official license: [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0)
+
+Third-party libraries, dependencies, and assets may be subject to their own licenses. Their respective notices and license terms remain applicable.
+
+---
+
+## Links
+
+| Resource | Link |
+|---|---|
+| GitHub Repository | [yellowhicmd/ClixPlayer](https://github.com/yellowhicmd/ClixPlayer) |
+| Latest Release | [Download](https://github.com/yellowhicmd/ClixPlayer/releases/latest) |
+| All Releases | [Release History](https://github.com/yellowhicmd/ClixPlayer/releases) |
+| Issues | [Bug Reports and Feature Requests](https://github.com/yellowhicmd/ClixPlayer/issues) |
+| Website | [clixplayer.pages.dev](https://clixplayer.pages.dev) |
+| Privacy Policy | [Privacy Policy](https://clixplayer.pages.dev/privacy-policy) |
+
+---
+
+<p align="center">
+  <strong>Clix Player</strong><br>
+  Your music. Your library. Your experience.
+</p>
