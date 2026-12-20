@@ -269,3 +269,215 @@ ClixPlayer/
 ├── gradlew.bat
 ├── LICENSE
 └── README.md
+```
+
+This is a simplified overview, not an exhaustive list of every project file.
+
+---
+
+## Getting Started
+
+Clix Player is an Android application built with Kotlin, Jetpack Compose, and Gradle. You can build it from source on either Windows or Linux.
+
+### Prerequisites
+
+Before building, make sure your development environment has:
+
+- JDK 17.
+- Android SDK Platform 37 (extension level 1 / 37.1).
+- Android SDK Build-Tools and Platform-Tools.
+- Git.
+- An internet connection for the initial Gradle and dependency downloads.
+
+You do not need to install Gradle separately. The project includes the Gradle Wrapper, which downloads and uses the project-required Gradle version.
+
+### Choose your operating system
+
+The detailed build process is documented separately for each operating system. Choose the guide that matches your computer:
+
+<details>
+<summary><strong>Build Clix Player on Windows</strong></summary>
+
+Follow the Windows guide for JDK and Android SDK setup, environment configuration, building debug and release APKs, Android Studio instructions, and troubleshooting.
+
+**[Open the Windows build guide — Readme/BuildwithWindows.md](Readme/BuildwithWindows.md)**
+
+</details>
+
+<details>
+<summary><strong>Build Clix Player on Linux</strong></summary>
+
+Follow the Linux guide for installing JDK 17, configuring the Android SDK and environment variables, preparing the Gradle Wrapper, building debug and release APKs, Android Studio instructions, and troubleshooting.
+
+**[Open the Linux build guide — Readme/BuildwithLinux.md](Readme/BuildwithLinux.md)**
+
+</details>
+
+### Build guide contents
+
+Both guides cover the requirements and setup for their respective operating systems, explain how to produce debug and release APKs, show where the generated APKs are located, and include troubleshooting advice. The actual build commands and step-by-step procedures are kept in those guides so this main README remains a project overview rather than duplicating the full instructions.
+
+---
+
+## Download
+
+The latest published Android release is available here:
+
+[**Download Clix Player — Latest Release**](https://github.com/yellowhicmd/ClixPlayer/releases/latest)
+
+Visit the Releases page for available versions, release notes, and APK downloads.
+
+[View all releases](https://github.com/yellowhicmd/ClixPlayer/releases)
+
+---
+
+## Permissions
+
+Clix Player is designed for local music playback.
+
+Its media access is used to:
+
+- Discover audio files stored on the device.
+- Display songs and associated music information.
+- Play locally stored audio.
+- Access music files through supported Android media access mechanisms.
+
+The application does not require a music streaming account to play local music.
+
+Android media permissions and access behaviour can vary depending on the Android version.
+
+---
+
+## Backup and Restore
+
+Clix Player uses its own `.clix` backup format to preserve application data.
+
+Two backup modes are available:
+
+1. **Backup without audio files:** Preserves supported Clix Player data without including the actual music files.
+2. **Backup with audio files:** Includes the music files along with supported application data.
+
+### Data preserved
+
+The backup system is designed to preserve:
+
+- Listening statistics.
+- Listening history.
+- Recently played tracks.
+- Play counts.
+- Application settings.
+- Custom artwork.
+- Equaliser configuration.
+- Library tab order.
+
+### Song matching
+
+During restoration, Clix Player attempts to identify existing music using:
+
+1. File hashes.
+2. Music metadata.
+3. Track duration.
+4. File-based fallback matching.
+
+This helps reconnect restored library information with existing music files.
+
+### Restoration safeguards
+
+- The application prompts the user before overwriting existing data.
+- The previous playback queue is not restored.
+- Backups without audio files require the corresponding music files to be available separately for normal playback.
+
+**Important:** Keep an additional copy of important music and backup files. Do not treat a single backup archive as the only copy of your personal music collection.
+
+---
+
+## Known Issues and Limitations
+
+The following limitations are currently known or intentional:
+
+- **Debug performance:** Debug builds can be noticeably slower than release builds because release builds use R8 optimisation.
+- **Audio effects:** Bass Boost, Virtualizer, and Loudness Enhancer availability depends on device support.
+- **Android compatibility:** Media access and certain system behaviours can differ across Android versions and device manufacturers.
+- **Deferred integrations:** Some additional integrations are planned for v1.1 and are not part of the current release.
+- **Casting:** Casting uses Android's default casting functionality and depends on compatible devices and system services.
+
+Further issues can be reported through [GitHub Issues](https://github.com/yellowhicmd/ClixPlayer/issues).
+
+---
+
+## Website
+
+The official Clix Player website is maintained in the `/web` directory of this repository.
+
+**Website:** [https://clixplayer.pages.dev](https://clixplayer.pages.dev)
+
+The website is separate from the Android application:
+
+- Android application source: repository root.
+- Website source: `/web`.
+- Website deployment: Cloudflare Pages.
+
+Changes to the website can be maintained and deployed independently of the Android application.
+
+---
+
+## Contributing
+
+Contributions, suggestions, and bug reports are welcome.
+
+Before submitting a contribution:
+
+1. Check existing issues to avoid duplicating reports.
+2. Describe the problem or proposed improvement clearly.
+3. Keep changes focused on the intended issue.
+4. Preserve existing application functionality and compatibility.
+5. Test relevant changes before submitting a pull request.
+
+### Reporting Bugs
+
+When reporting a bug, include:
+
+- Android version.
+- Device model.
+- Clix Player version.
+- Steps to reproduce the issue.
+- Expected behaviour.
+- Actual behaviour.
+- Relevant logs or screenshots, when available.
+
+[Report a bug or request a feature](https://github.com/yellowhicmd/ClixPlayer/issues).
+
+---
+
+## License [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
+Clix Player is free software licensed under the **GNU General Public License, version 3.0 or any later version (GPL-3.0-or-later)**.
+
+You can redistribute and/or modify Clix Player under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+Clix Player is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of **MERCHANTABILITY** or **FITNESS FOR A PARTICULAR PURPOSE**. See the GNU General Public License for more details.
+
+- Full license text: [LICENSE](LICENSE)
+- Official license: [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0)
+
+Third-party libraries, dependencies, and assets may be subject to their own licenses. Their respective notices and license terms remain applicable.
+
+---
+
+## Links
+
+| Resource | Link |
+|---|---|
+| GitHub Repository | [yellowhicmd/ClixPlayer](https://github.com/yellowhicmd/ClixPlayer) |
+| Latest Release | [Download](https://github.com/yellowhicmd/ClixPlayer/releases/latest) |
+| All Releases | [Release History](https://github.com/yellowhicmd/ClixPlayer/releases) |
+| Issues | [Bug Reports and Feature Requests](https://github.com/yellowhicmd/ClixPlayer/issues) |
+| Website | [clixplayer.pages.dev](https://clixplayer.pages.dev) |
+| Privacy Policy | [Privacy Policy](https://clixplayer.pages.dev/privacy-policy) |
+
+---
+
+<p align="center">
+  <strong>Clix Player</strong><br>
+  Your music. Your library. Your experience.
+</p>
