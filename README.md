@@ -1,11 +1,11 @@
 # Clix Player
 
 <p align="center">
-  <img src="pictures/Banner-1.png" alt="Clix Player — Android music player" width="100%">
+  <img src="pictures/Banner1.png" alt="Clix Player — Android music player" width="100%">
 </p>
 
 <p align="center">
-  <strong>Your music. Your library. Your experience.</strong>
+  **Your music. Your library. Your experience.**
 </p>
 
 <p align="center">
@@ -79,7 +79,7 @@ Music organisation, playback queues, listening history, statistics, and backups 
 ## Screenshots
 
 <p align="center">
-  <img src="pictures/Banner-2.png" alt="Clix Player interface preview" width="100%">
+  <img src="pictures/Banner2.png" alt="Clix Player interface preview" width="100%">
 </p>
 
 Additional application screenshots:
@@ -250,8 +250,8 @@ ClixPlayer/
 │   └── Website source files
 │
 ├── pictures/
-│   ├── Banner-1.png
-│   └── Banner-2.png
+│   ├── Banner1.png
+│   └── Banner2.png
 │
 ├── .github/
 │   └── workflows/
