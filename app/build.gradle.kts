@@ -1,7 +1,44 @@
 
+import java.io.File
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// Release credentials live in an ignored, local-only file at the project root.
+// Relative storeFile paths are resolved from the project root.
+val keystorePropertiesFile: File = rootProject.file("keystore.properties")
+val keystoreProperties = Properties()
+if (keystorePropertiesFile.isFile) {
+    keystorePropertiesFile.inputStream().use { input ->
+        keystoreProperties.load(input)
+    }
+}
+val releaseStoreFilePath: String? = keystoreProperties.getProperty("storeFile")
+val releaseStoreFile: File? = releaseStoreFilePath
+    ?.takeIf { it.isNotBlank() }
+    ?.let { rootProject.file(it) }
+val releaseStorePassword = keystoreProperties.getProperty("storePassword")
+val releaseKeyAlias = keystoreProperties.getProperty("keyAlias")
+val releaseKeyPassword = keystoreProperties.getProperty("keyPassword")
+
+val verifyReleaseSigning = tasks.register("verifyReleaseSigning") {
+    group = "verification"
+    description = "Checks that the private release keystore and credentials are available."
+    doLast {
+        check(keystorePropertiesFile.isFile) {
+            "Missing ${keystorePropertiesFile.name}. Create it from the release-signing instructions before building a release."
+        }
+        check(!releaseStoreFilePath.isNullOrBlank()) { "keystore.properties must define storeFile." }
+        check(!releaseStorePassword.isNullOrBlank()) { "keystore.properties must define storePassword." }
+        check(!releaseKeyAlias.isNullOrBlank()) { "keystore.properties must define keyAlias." }
+        check(!releaseKeyPassword.isNullOrBlank()) { "keystore.properties must define keyPassword." }
+        check(releaseStoreFile?.isFile == true) {
+            "The release keystore was not found at '${releaseStoreFile?.path}'. Check storeFile in keystore.properties."
+        }
+    }
 }
 
 android {
@@ -24,12 +61,19 @@ android {
         compose = true
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = releaseStoreFile
+            storePassword = releaseStorePassword
+            keyAlias = releaseKeyAlias
+            keyPassword = releaseKeyPassword
+        }
+    }
+
     buildTypes {
         release {
-            // Use the local debug key only so this test-release APK can be installed
-            // directly over the development build for a fair on-device comparison.
-            // Replace this with a private release keystore before publishing.
-            signingConfig = signingConfigs.getByName("debug")
+            // Never fall back to the debug key for a release build.
+            signingConfig = signingConfigs.getByName("release")
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
@@ -43,6 +87,13 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// AGP registers preReleaseBuild after this script is evaluated, so configure it lazily.
+tasks.configureEach {
+    if (name == "preReleaseBuild") {
+        dependsOn(verifyReleaseSigning)
     }
 }
 
