@@ -1,0 +1,30 @@
+Clix Player is a free, open-source Android music player for listening to music stored on your device.
+
+Browse your personal music collection by songs, albums, artists, playlists and folders. Search your library, shuffle your music, and manage what plays next with a flexible playback queue.
+
+Make your listening experience your own with a built-in equalizer, audio presets, custom equalizer settings, and supported audio effects. Personalise your library with custom album and artist artwork, and choose the look you prefer with light and dark themes, accent colours and custom app icons.
+
+Clix Player also includes listening history, recently played tracks, play counts and a custom .clix backup system. Back up your Clix Player data with or without your audio files, and restore it when needed.
+
+FEATURES
+
+• Browse songs, albums, artists, playlists and folders.
+• Search and shuffle your personal music library.
+• Background playback, playback controls and a persistent mini-player.
+• Manage your queue, reorder upcoming tracks and undo removals.
+• Built-in equalizer with presets and custom configurations.
+• Bass Boost, Virtualizer and Loudness Enhancer where supported by your device.
+• Custom album and artist artwork.
+• Listening history, recently played tracks and play counts.
+• Light and dark themes, accent colours and custom app icons.
+• Landscape orientation support.
+• Create and restore .clix backups, with or without audio files.
+
+Clix Player focuses on the music you already own. It is not a streaming service, requires no streaming subscription, and does not require an account.
+
+Free and open source under the GNU General Public License v3.0 or later.
+
+This F-Droid edition is distributed and updated through F-Droid.
+
+Website: https://clixplayer.pages.dev
+Source code and releases: https://github.com/yellowhicmd/ClixPlayer
