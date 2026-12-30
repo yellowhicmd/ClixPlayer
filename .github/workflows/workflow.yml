@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "web/**"
+      - "scripts/sync-site-domain.py"
   workflow_dispatch:
 
 permissions:
@@ -34,6 +35,11 @@ jobs:
           test -f web/index.html
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           test -n "$CLOUDFLARE_PAGES_PROJECT_NAME"
+
+      - name: Synchronize website domain configuration
+        run: |
+          python3 scripts/sync-site-domain.py
+          python3 scripts/sync-site-domain.py --check
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
