@@ -1,0 +1,49 @@
+[33m333c5c7[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Update website and press kit
+ web/web/README.md                                  |   40 [32m+[m
+ web/web/_redirects                                 |   12 [32m+[m
+ web/web/about.html                                 |  232 [32m++[m
+ web/web/about/index.html                           |  209 [32m++[m
+ web/web/assets/clix-app-icon.png                   |  Bin [31m0[m -> [32m10882[m bytes
+ web/web/assets/favicon.svg                         |   17 [32m+[m
+ web/web/assets/og.svg                              |   44 [32m+[m
+ web/web/assets/press/README.txt                    |   19 [32m+[m
+ web/web/assets/press/clix-player-press-assets.zip  |  Bin [31m0[m -> [32m1632105[m bytes
+ .../assets/press/icons/clix-player-icon-1024.png   |  Bin [31m0[m -> [32m97522[m bytes
+ .../assets/press/icons/clix-player-icon-192.png    |  Bin [31m0[m -> [32m10882[m bytes
+ .../assets/press/icons/clix-player-icon-256.png    |  Bin [31m0[m -> [32m16403[m bytes
+ .../assets/press/icons/clix-player-icon-512.png    |  Bin [31m0[m -> [32m39512[m bytes
+ web/web/assets/press/screenshots/albums.jpg        |  Bin [31m0[m -> [32m111774[m bytes
+ web/web/assets/press/screenshots/artists.jpg       |  Bin [31m0[m -> [32m200095[m bytes
+ web/web/assets/press/screenshots/equalizer.jpg     |  Bin [31m0[m -> [32m170865[m bytes
+ web/web/assets/press/screenshots/home.jpg          |  Bin [31m0[m -> [32m244207[m bytes
+ web/web/assets/press/screenshots/library.jpg       |  Bin [31m0[m -> [32m206619[m bytes
+ .../press/screenshots/now-playing-next-up.jpg      |  Bin [31m0[m -> [32m193311[m bytes
+ web/web/assets/press/screenshots/playlists.jpg     |  Bin [31m0[m -> [32m146424[m bytes
+ web/web/assets/press/screenshots/search.jpg        |  Bin [31m0[m -> [32m193051[m bytes
+ web/web/assets/press/screenshots/settings.jpg      |  Bin [31m0[m -> [32m197676[m bytes
+ web/web/assets/screenshots/albums.jpg              |  Bin [31m0[m -> [32m111774[m bytes
+ web/web/assets/screenshots/artists.jpg             |  Bin [31m0[m -> [32m200095[m bytes
+ web/web/assets/screenshots/equalizer.jpg           |  Bin [31m0[m -> [32m170865[m bytes
+ web/web/assets/screenshots/home.jpg                |  Bin [31m0[m -> [32m244207[m bytes
+ web/web/assets/screenshots/library.jpg             |  Bin [31m0[m -> [32m206619[m bytes
+ web/web/assets/screenshots/now-playing-next-up.jpg |  Bin [31m0[m -> [32m193311[m bytes
+ web/web/assets/screenshots/playlists.jpg           |  Bin [31m0[m -> [32m146424[m bytes
+ web/web/assets/screenshots/search.jpg              |  Bin [31m0[m -> [32m193051[m bytes
+ web/web/assets/screenshots/settings.jpg            |  Bin [31m0[m -> [32m197676[m bytes
+ web/web/css/press.css                              |   98 [32m+[m
+ web/web/css/styles.css                             | 2887 [32m++++++++++++++++++++[m
+ web/web/features.html                              |  443 [32m+++[m
+ web/web/features/index.html                        |  410 [32m+++[m
+ web/web/google5ee741a2b9746ed4.html                |    1 [32m+[m
+ web/web/index.html                                 |  515 [32m++++[m
+ web/web/js/app.js                                  |  495 [32m++++[m
+ web/web/js/press.js                                |   26 [32m+[m
+ web/web/press/index.html                           |  187 [32m++[m
+ web/web/privacy-policy.html                        |  123 [32m+[m
+ web/web/privacy-policy/index.html                  |  111 [32m+[m
+ web/web/robots.txt                                 |    4 [32m+[m
+ web/web/screenshots.html                           |  190 [32m++[m
+ web/web/screenshots/index.html                     |  166 [32m++[m
+ web/web/site-config.json                           |    3 [32m+[m
+ web/web/sitemap.xml                                |   21 [32m+[m
+ 47 files changed, 6253 insertions(+)
