@@ -1171,8 +1171,8 @@ class MainActivity : ComponentActivity() {
 
     private fun applyLauncherIcon(mode: String) {
         val pm = packageManager
-        val light = ComponentName(this, "$packageName.LightIconAlias")
-        val dark = ComponentName(this, "$packageName.DarkIconAlias")
+        val light = ComponentName(this, "com.clix.player.LightIconAlias")
+        val dark = ComponentName(this, "com.clix.player.DarkIconAlias")
         val useLight = mode != "Dark"
         pm.setComponentEnabledSetting(light, if (useLight) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
         pm.setComponentEnabledSetting(dark, if (useLight) PackageManager.COMPONENT_ENABLED_STATE_DISABLED else PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
