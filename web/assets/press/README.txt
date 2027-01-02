@@ -16,4 +16,4 @@ Product
 - Repository and releases: https://github.com/yellowhicmd/ClixPlayer
 
 Contact
-- yellowhicmd — clixplayer@tuta.io
+- yellowhicmd — arikfaraz@protonmail.com
