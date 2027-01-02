@@ -125,6 +125,7 @@ html {
 
 body {
   margin: 0;
+  overflow-wrap: break-word;
   background: var(--surface);
   color: var(--on-surface);
   font-family: var(--font-sans);
@@ -240,6 +241,7 @@ svg {
 
 .section {
   padding-block: clamp(4rem, 8vw, 7rem);
+  scroll-margin-top: 6.5rem;
 }
 
 .section--tight {
@@ -1544,8 +1546,8 @@ h3 {
 }
 
 .eq-presets button {
-  min-height: 2.2rem;
-  padding: 0 0.85rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-full);
   font-size: 0.8rem;
@@ -1586,11 +1588,6 @@ h3 {
   border-top: 0;
 }
 
-.eq-note span:last-child {
-  color: var(--on-surface-variant);
-  font-weight: 500;
-  font-size: 0.78rem;
-}
 
 /* ==========================================================================
    Additional feature grid
@@ -2653,15 +2650,18 @@ html.is-theming .theme-demo,
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .eq-bars span {
+    transition: none !important;
   }
 }
 

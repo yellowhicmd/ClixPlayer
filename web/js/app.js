@@ -109,7 +109,7 @@
     document.querySelectorAll("[data-demo-palette]").forEach((button) => {
       button.setAttribute("aria-pressed", button.dataset.demoPalette === selected ? "true" : "false");
     });
-    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", "#F9FBFE"));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", "#f8f8ff"));
     root.classList.add("is-theming");
     window.setTimeout(() => root.classList.remove("is-theming"), 320);
   }
